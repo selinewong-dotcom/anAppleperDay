@@ -1,6 +1,6 @@
-# One MCAT Question a Day
+# an apple a day keeps doc away
 
-One shared MCAT practice question each UTC day.
+one MCAT practice question each UTC day. to practice biomed knowledge and keep doc away :)
 
 <img width="1512" height="855" alt="Screenshot 2026-11-20 at 23 54 57" src="https://github.com/user-attachments/assets/dfd69a59-46c2-4515-a000-dfef75553313" />
 
