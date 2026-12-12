@@ -29,7 +29,7 @@ export const SceneBackdrop: React.FC<{ season: Season }> = ({ season }) => {
 
     let animationFrameId: number;
     let tick = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // Floating particles (dust motes / bioluminescent bio-spores)
     const spores = Array.from({ length: 28 }, () => ({
@@ -40,6 +40,13 @@ export const SceneBackdrop: React.FC<{ season: Season }> = ({ season }) => {
       alpha: 0.1 + Math.random() * 0.5,
       size: Math.random() > 0.8 ? 2 : 1,
     }));
+
+    const snow = season === 'winter' ? Array.from({ length: 128 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      speed: 3 + Math.random() * 8,
+      phase: Math.random() * Math.PI * 2,
+    })) : [];
 
     const render = () => {
       tick++;
@@ -111,7 +118,7 @@ export const SceneBackdrop: React.FC<{ season: Season }> = ({ season }) => {
         ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
 
         if (season === 'winter') {
-          const phase = reducedMotion ? 0 : tick * 0.15;
+          const phase = motionPreference.matches ? 0 : tick * 0.15;
           ctx.fillStyle = '#e6f5ff';
           for (let i = 0; i < 21; i++) {
             const dx = (i * 13 + Math.sin(phase / 9 + i) * 2 + w) % (w - 5);
@@ -348,6 +355,23 @@ export const SceneBackdrop: React.FC<{ season: Season }> = ({ season }) => {
       centerVignette.addColorStop(1, 'rgba(4, 9, 24, 0.88)');
       ctx.fillStyle = centerVignette;
       ctx.fillRect(0, 0, W, H);
+
+      if (season === 'winter') {
+        const seconds = motionPreference.matches ? 0 : performance.now() / 1000;
+        for (const flake of snow) {
+          const x = Math.floor((flake.x + 4 * Math.sin(seconds * 0.45 + flake.phase) + W) % W);
+          const y = Math.floor((flake.y + seconds * flake.speed) % H);
+          ctx.fillStyle = flake.speed > 8 ? '#c7e2eb' : '#7995ac';
+          ctx.fillRect(x, y, 1, 1);
+          if (flake.speed > 10) {
+            ctx.fillStyle = '#91afc2';
+            ctx.fillRect(x - 1, y, 3, 1);
+            ctx.fillRect(x, y - 1, 1, 3);
+            ctx.fillStyle = '#e5f3f8';
+            ctx.fillRect(x, y, 1, 1);
+          }
+        }
+      }
 
       animationFrameId = requestAnimationFrame(render);
     };

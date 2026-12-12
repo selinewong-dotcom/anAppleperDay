@@ -5,7 +5,6 @@ import { Season } from '../utils/calendar';
 import { SeasonalAvatar } from './SeasonalAvatar';
 
 interface Props {
-  onOpenArchive: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   scanlinesEnabled: boolean;
@@ -14,7 +13,6 @@ interface Props {
 }
 
 export const Header: React.FC<Props> = ({
-  onOpenArchive,
   soundEnabled,
   onToggleSound,
   scanlinesEnabled,
@@ -47,19 +45,6 @@ export const Header: React.FC<Props> = ({
 
       {/* Top-Right Controls */}
       <div className="flex items-center gap-2 font-mono text-xs">
-        {/* Archive Selector Trigger */}
-        <button
-          onClick={() => {
-            soundFX.playClick();
-            onOpenArchive();
-          }}
-          className="px-2.5 py-1.5 bg-navy-900/80 hover:bg-navy-850 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-slate-100 rounded text-xs transition-all flex items-center gap-1.5 cursor-pointer"
-          title="Browse puzzle library"
-        >
-          <span className="text-retro-lime">☰</span>
-          <span>Puzzle archive</span>
-        </button>
-
         {/* Audio Toggle */}
         <button
           onClick={onToggleSound}

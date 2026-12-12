@@ -137,3 +137,16 @@
 .tlc-lane { position: relative; flex: 1; background: #182e40; border-top: 1px dashed #8da6b3; border-bottom: 1px solid #8da6b3; }
 .tlc-lane i { position: absolute; left: 50%; width: 11px; height: 5px; transform: translate(-50%,50%); border-radius: 50%; background: var(--season-ink); }
 .tlc-lane span { position: absolute; top: 100%; width: 100%; text-align: center; font-size: .7rem; color: #b3c8d1; }
+
+[data-season="winter"] > header { padding-top: 2.15rem; }
+[data-season="winter"] > header::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 27px;
+  pointer-events: none; background: url('./assets/winter-lights.png') repeat-x top left / 240px 26px;
+  image-rendering: pixelated;
+}
+[data-season="winter"] .daily-card { position: relative; background-color: #0c1730; }
+[data-season="winter"] .daily-card::before {
+  content: ""; position: absolute; top: -6px; left: 9px; right: 9px; height: 13px;
+  pointer-events: none; background: linear-gradient(#f2fbff 36%, #cee7ef 66%, #8bafc5);
+  clip-path: polygon(0 48%, 3% 48%, 3% 32%, 6% 32%, 6% 15%, 12% 15%, 12% 30%, 17% 30%, 17% 45%, 28% 45%, 28% 55%, 36% 55%, 36% 38%, 42% 38%, 42% 24%, 48% 24%, 48% 37%, 55% 37%, 55% 53%, 76% 53%, 76% 34%, 80% 34%, 80% 18%, 89% 18%, 89% 33%, 95% 33%, 95% 47%, 100% 47%, 100% 65%, 94% 65%, 94% 84%, 93% 84%, 93% 66%, 82% 66%, 82% 79%, 80% 79%, 80% 65%, 45% 65%, 45% 83%, 44% 83%, 44% 65%, 13% 65%, 13% 92%, 12% 92%, 12% 65%, 0 65%);
+}
