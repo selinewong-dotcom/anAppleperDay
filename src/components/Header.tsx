@@ -1,14 +1,16 @@
 import React from 'react';
 import { soundFX } from '../utils/audio';
 
+import { Season } from '../utils/calendar';
+import { SeasonalAvatar } from './SeasonalAvatar';
+
 interface Props {
   onOpenArchive: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   scanlinesEnabled: boolean;
   onToggleScanlines: () => void;
-  currentDayPuzzleNumber: number;
-  totalPuzzles: number;
+  season: Season;
 }
 
 export const Header: React.FC<Props> = ({
@@ -17,11 +19,10 @@ export const Header: React.FC<Props> = ({
   onToggleSound,
   scanlinesEnabled,
   onToggleScanlines,
-  currentDayPuzzleNumber,
-  totalPuzzles,
+  season,
 }) => {
   return (
-    <header className="w-full flex items-start justify-between p-4 sm:p-6 select-none relative z-20">
+    <header className="w-full flex flex-wrap items-center justify-between gap-2 p-4 sm:p-6 select-none relative z-20">
       {/* Top-Left Header: Title and Subtitle */}
       <div className="flex flex-col">
         <a
@@ -31,15 +32,16 @@ export const Header: React.FC<Props> = ({
             soundFX.playClick();
             window.location.href = window.location.pathname;
           }}
-          className="group inline-flex items-baseline gap-2 cursor-pointer"
+          className="group inline-flex items-center gap-2 cursor-pointer"
         >
+          {season !== 'default' && <SeasonalAvatar season={season} />}
           <span className="font-pixel text-lg sm:text-xl tracking-tight text-slate-100 group-hover:text-retro-lime transition-colors">
-            first principles
+            apple a day keeps doc away
           </span>
           <span className="w-2 h-2 rounded-sm bg-retro-lime/80 group-hover:bg-retro-paleLime inline-block animate-pulse" />
         </a>
         <span className="text-[11px] sm:text-xs font-mono text-slate-400 tracking-wide mt-0.5">
-          — One MCAT Biology puzzle a day
+          — One MCAT question a day
         </span>
       </div>
 
@@ -55,7 +57,7 @@ export const Header: React.FC<Props> = ({
           title="Browse puzzle library"
         >
           <span className="text-retro-lime">☰</span>
-          <span>Puzzle {currentDayPuzzleNumber} of {totalPuzzles}</span>
+          <span>Puzzle archive</span>
         </button>
 
         {/* Audio Toggle */}

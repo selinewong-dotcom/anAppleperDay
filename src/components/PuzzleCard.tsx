@@ -87,11 +87,11 @@ export const PuzzleCard: React.FC<Props> = ({
     const currentGrade = grade || calculateGrade();
     const emoji = currentGrade.verdict === 'Spot on.' ? '🎯' : currentGrade.verdict === 'Close enough.' ? '⚡' : '🧠';
     const text = [
-      `First Principles — MCAT Bio #${puzzle.puzzleNumber}`,
+      `apple a day keeps doc away — MCAT Bio #${puzzle.puzzleNumber}`,
       `Topic: ${puzzle.subtopic}`,
       `Result: ${currentGrade.verdict} ${emoji}`,
       `Prediction: ${currentGrade.userDisplay} · Target: ${currentGrade.targetDisplay}`,
-      `https://firstprinciples.day?puzzle=${puzzle.puzzleNumber - 1}`
+      `${window.location.origin}${window.location.pathname}?puzzle=${puzzle.puzzleNumber - 1}`
     ].join('\n');
 
     try {
@@ -251,7 +251,7 @@ export const PuzzleCard: React.FC<Props> = ({
           {whyExpanded && (
             <div className="bg-navy-950/95 border border-retro-lime/30 rounded-lg p-3.5 text-xs text-slate-300 leading-relaxed font-sans shadow-inner animate-in fade-in duration-200">
               <div className="text-[11px] font-mono uppercase tracking-wider text-retro-lime font-semibold mb-1 flex items-center gap-1.5">
-                <span>⚡ First-Principles Mechanism</span>
+                <span>⚡ Mechanism</span>
               </div>
               <p className="mb-2.5">{puzzle.whyExplanation}</p>
               {puzzle.highYieldYieldNote && (

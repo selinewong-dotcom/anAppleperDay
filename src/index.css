@@ -46,3 +46,94 @@
 .touch-none {
   touch-action: none !important;
 }
+
+[data-season] { --season-ink: #bef264; }
+[data-season="winter"] { --season-ink: #aadbe1; }
+[data-season="easter"] { --season-ink: #d8b4dc; }
+[data-season="summer"] { --season-ink: #f3cf79; }
+[data-season="halloween"] { --season-ink: #ecaa78; }
+.daily-card { border-top: 2px solid var(--season-ink); }
+.daily-date { color: var(--season-ink); font-weight: 600; }
+.daily-card footer a { text-decoration: underline; text-underline-offset: 2px; }
+.daily-choice {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  padding: .75rem;
+  border: 1px solid #31405c;
+  border-radius: .4rem;
+  background: #0a1531;
+  font-size: .875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.daily-choice input { position: absolute; opacity: 0; }
+.daily-choice:focus-within { outline: 2px solid #e3edff; outline-offset: 2px; }
+.daily-choice[data-selected="true"] { border-color: var(--season-ink); }
+.daily-choice[data-correct="true"] { border-color: #bef264; background: #172c2d; }
+.choice-letter { color: var(--season-ink); font-weight: 700; }
+.daily-submit {
+  display: block; margin: 1rem 0 0 auto; border-radius: .4rem;
+  background: #bef264; color: #071029; padding: .65rem 1.2rem; font-weight: 700;
+}
+.daily-submit:disabled { opacity: .45; }
+.daily-passage {
+  margin: 0 0 1rem; border: 1px solid #31405c; background: #09152d;
+  border-radius: .4rem; padding: .7rem 1rem; font-size: .875rem; line-height: 1.6;
+}
+.daily-passage summary { cursor: pointer; font-weight: 700; color: var(--season-ink); }
+.daily-passage[open] summary { margin-bottom: .6rem; }
+.data-scroll { overflow: auto; margin: .8rem 0; touch-action: pan-x pan-y; }
+.data-scroll table { border-collapse: collapse; font-size: .75rem; min-width: 100%; }
+.data-scroll caption { text-align: left; color: #d8e9ed; padding-bottom: .4rem; }
+.data-scroll td, .data-scroll th { border: 1px solid #33435f; text-align: left; padding: .35rem .5rem; }
+
+.context-figure {
+  margin: .9rem 0 1.1rem; padding: .85rem 1rem; min-width: 0;
+  background: #0a1728; border: 1px solid #324758; border-radius: .5rem; color: #e4ebee;
+}
+.context-figure > figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+  font-size: .82rem; font-weight: 650; line-height: 1.5;
+}
+.context-figure figcaption small, .plot-axis, .plot-categories { font-size: .7rem; color: #abbec9; font-weight: 400; }
+.peptide-chain { display: flex; align-items: center; justify-content: space-between; position: relative; margin: .9rem 0 .2rem; }
+.peptide-chain::before { content: ''; position: absolute; height: 2px; inset: 50% 0 auto; background: #547081; }
+.peptide-chain > * { position: relative; background: #0a1728; }
+.peptide-chain span { padding: .25rem; color: #c2ced5; font-size: .8rem; }
+.peptide-chain button {
+  display: grid; line-height: 1.35; justify-items: center; padding: .36rem .7rem;
+  border: 1px solid #496070; border-radius: .4rem; color: #d8e3e5; background: #122337;
+}
+.peptide-chain small { font-size: .72rem; }
+.peptide-chain button[aria-pressed="true"] { color: #d9ffa4; border-color: #afd477; background: #20312d; }
+.ph-scale { margin: .5rem .6rem 0; position: relative; height: 72px; }
+.ph-track { position: absolute; top: 34px; height: 4px; width: 100%; border-radius: 2px; background: linear-gradient(90deg,#d5a182,#a9bac8,#a59bc0); }
+.ph-marker { position: absolute; width: 2px; transform: translateX(-50%); }
+.ph-marker span { position: absolute; white-space: nowrap; left: 50%; transform: translateX(-50%); font-size: .68rem; }
+.ph-marker.solution { background: #bfe4f2; top: 21px; height: 18px; }.solution span { bottom: 100%; color: #bfe4f2; }
+.ph-marker.residue { background: #bef264; top: 35px; height: 13px; }.residue span { top: 100%; color: #ceefaa; }
+.ph-ticks { position: absolute; display: flex; justify-content: space-between; width: 100%; top: 39px; font-size: .62rem; color: #98adba; }
+.ramp-plot,.context-line { display: block; width: 100%; max-height: 13rem; margin-top: .45rem; }
+.ramp-plot text,.context-line text { font: 12px monospace; fill: #cfdee3; }
+.detection-readout { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 .3rem; }
+.detection-readout b,.detection-readout small { display: block; }.detection-readout b { font-size: 1.25rem; color: var(--season-ink); }
+.detection-readout small { font-size: .7rem; }
+.trial-dots { display: grid; grid-template-columns: repeat(10,1fr); gap: 4px; }
+.trial-dots i { width: 8px; height: 8px; border: 1px solid #587285; border-radius: 50%; }.trial-dots .lit { background: var(--season-ink); }
+.setup-strip { margin: .8rem 0 .15rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; }
+.setup-strip li { padding: .4rem .6rem; border-left: 2px solid var(--season-ink); background: #162938; font-size: .77rem; }
+.plot-select { color: #e0ecf0; background: #13273a; border-radius: .3rem; border: 1px solid #526979; font-size: .75rem; max-width: 100%; margin: .6rem 0; padding: .3rem; }
+.plot-axis { margin: .35rem 0; }.plot-grid { stroke: #344b5a; stroke-width: 1; }
+.plot-categories { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.context-bars { margin: .6rem 0; list-style: none; }
+.context-bars li { display: grid; grid-template-columns: minmax(70px,1.5fr) 2fr minmax(3ch,auto); gap: .6rem; align-items: center; margin: .42rem 0; font-size: .72rem; line-height: 1.35; }
+.context-bars b { text-align: right; font-variant-numeric: tabular-nums; }.bar-track { height: 7px; background: #1e3345; }.bar-track i { display: block; height: 100%; background: var(--season-ink); }
+.raw-data { margin-top: .8rem; font-size: .72rem; }.raw-data summary { cursor: pointer; color: #c0d3da; }
+
+.tlc-plate { display: flex; margin: 1rem 0 1.6rem; height: 100px; }
+.tlc-axis { display: flex; flex-direction: column; justify-content: space-between; color: #bdd1d8; font-size: .68rem; padding-right: .8rem; }
+.tlc-lane { position: relative; flex: 1; background: #182e40; border-top: 1px dashed #8da6b3; border-bottom: 1px solid #8da6b3; }
+.tlc-lane i { position: absolute; left: 50%; width: 11px; height: 5px; transform: translate(-50%,50%); border-radius: 50%; background: var(--season-ink); }
+.tlc-lane span { position: absolute; top: 100%; width: 100%; text-align: center; font-size: .7rem; color: #b3c8d1; }

@@ -1,6 +1,6 @@
-# One MCAT Biology Puzzle a Day
+# One MCAT Question a Day
 
-> A zero-backend daily biology puzzle web application @ 
+One shared MCAT practice question each UTC day, with eight interactive biology puzzles in the archive.
 
 <img width="1512" height="855" alt="Screenshot 2026-11-20 at 23 54 57" src="https://github.com/user-attachments/assets/dfd69a59-46c2-4515-a000-dfef75553313" />
 
@@ -41,14 +41,13 @@ Built with **React 18 + TypeScript + Vite + Tailwind CSS**.
 7. **Molecular Genetics (Lac Operon Mutation):** Predicting constitutive transcription caused by nonsense mutation in $lacI$.
 8. **Respiratory Physiology (Hemoglobin Bohr Effect):** Predicting the right-shifted $P_{50}$ ($36\text{ mmHg}$) during acidosis and hyperthermia.
 
-### 4. Zero-Backend Daily Rotation & LocalStorage Persistence
-- **Deterministic Daily Rotation:** Determined via UTC day calculation:
-  ```ts
-  Math.floor(Date.now() / 86_400_000) % PUZZLES.length
-  ```
-- **URL Query Override:** Use `?puzzle=0`, `?puzzle=1`, etc., to preview and test any puzzle.
-- **Persistence:** Submissions, verdicts, user predictions, and `Why?` drawer expansion states are automatically persisted in `localStorage`.
-- **Archive Drawer:** Browse all puzzles, track solved states, and clear progress at any time.
+### Daily question bank
+
+The daily rotation uses 300 distinct AI-generated practice questions from OpenMCAT, with 100 each in biology/biochemistry, chemistry/physics and psychology/sociology. The app serves the original bank files from `public/openmcat` and includes their AGPL-3.0 license. [Pinned question source](https://github.com/Zushah/OpenMCAT/tree/9891dc0c3e4ce60d9f0842480f7855bd3f3e7fc2/src/data/bank)
+
+The date selects one shared item, rotating sections and visiting all 300 before repeating. The page advances at midnight UTC. Answers are saved on this device by UTC date. The archive retains the eight interactive puzzles and their original links.
+
+Seasonal accents follow the same UTC calendar. December and January bring snow and Santa hats, April adds bunny ears, June through August add sun hats, and October adds witch hats.
 
 ---
 
@@ -60,9 +59,6 @@ Built with **React 18 + TypeScript + Vite + Tailwind CSS**.
 
 ### Installation & Run
 ```bash
-# Navigate to the project directory
-cd /Users/wong/.gemini/antigravity/scratch/first-principles-bio
-
 # Install dependencies
 npm install
 

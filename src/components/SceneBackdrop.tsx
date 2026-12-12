@@ -1,6 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export const SceneBackdrop: React.FC = () => {
+import { Season } from '../utils/calendar';
+import { drawAccessory } from './SeasonalAvatar';
+
+const windowColors = {
+  default: ['#5a8247', '#8eb865', '#a9d66e', '#6b9c48'],
+  winter: ['#577c92', '#8ab5bf', '#b3dcd6', '#799c9d'],
+  easter: ['#7b7898', '#a49bb6', '#d2c4aa', '#94a580'],
+  summer: ['#6b9a91', '#92c4ad', '#ebd593', '#abac74'],
+  halloween: ['#716082', '#9d7080', '#d79c65', '#a77855'],
+};
+
+export const SceneBackdrop: React.FC<{ season: Season }> = ({ season }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [phoneRinging, setPhoneRinging] = useState(false);
 
@@ -18,6 +29,7 @@ export const SceneBackdrop: React.FC = () => {
 
     let animationFrameId: number;
     let tick = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Floating particles (dust motes / bioluminescent bio-spores)
     const spores = Array.from({ length: 28 }, () => ({
@@ -91,12 +103,22 @@ export const SceneBackdrop: React.FC = () => {
         ctx.fillRect(x, y, w, h);
 
         const glassGrad = ctx.createLinearGradient(x, y, x, y + h);
-        glassGrad.addColorStop(0, '#5a8247');
-        glassGrad.addColorStop(0.4, '#8eb865');
-        glassGrad.addColorStop(0.7, '#a9d66e');
-        glassGrad.addColorStop(1, '#6b9c48');
+        glassGrad.addColorStop(0, windowColors[season][0]);
+        glassGrad.addColorStop(0.4, windowColors[season][1]);
+        glassGrad.addColorStop(0.7, windowColors[season][2]);
+        glassGrad.addColorStop(1, windowColors[season][3]);
         ctx.fillStyle = glassGrad;
         ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+
+        if (season === 'winter') {
+          const phase = reducedMotion ? 0 : tick * 0.15;
+          ctx.fillStyle = '#e6f5ff';
+          for (let i = 0; i < 21; i++) {
+            const dx = (i * 13 + Math.sin(phase / 9 + i) * 2 + w) % (w - 5);
+            const dy = (i * 19 + phase * (1 + i % 3 / 3)) % (h - 5);
+            ctx.fillRect(x + 2 + Math.floor(dx), y + 2 + Math.floor(dy), 1, 1);
+          }
+        }
 
         // Window mullions (vertical and horizontal wooden grid)
         ctx.fillStyle = '#060d1f';
@@ -203,6 +225,8 @@ export const SceneBackdrop: React.FC = () => {
       // Little cute researcher pixel antenna / hair tuft
       ctx.fillStyle = '#bef264';
       ctx.fillRect(16 + peekOffset, peekingCharY - 4, 2, 2);
+
+      drawAccessory(ctx, season, Math.round(13 + peekOffset), peekingCharY - 1);
 
       // 6. CENTRAL BENCH / TABLE ALONG THE BOTTOM
       // Dark laboratory table top resting along the bottom
@@ -333,7 +357,7 @@ export const SceneBackdrop: React.FC = () => {
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [phoneRinging]);
+  }, [phoneRinging, season]);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-navy-950">

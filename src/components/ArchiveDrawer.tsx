@@ -38,7 +38,7 @@ export const ArchiveDrawer: React.FC<Props> = ({
                 </span>
               </h3>
               <p className="text-xs font-mono text-slate-400 mt-1">
-                Select any daily MCAT biology puzzle
+                Original interactive biology puzzles
               </p>
             </div>
             <button
@@ -117,9 +117,9 @@ export const ArchiveDrawer: React.FC<Props> = ({
             }}
             className="text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
           >
-            Clear local progress
+            Clear archive progress
           </button>
-          <span className="text-[10px] text-slate-600">First Principles MCAT</span>
+          <span className="text-[10px] text-slate-600">apple a day keeps doc away</span>
         </div>
       </div>
     </div>

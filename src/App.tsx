@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { PUZZLES, getDailyPuzzleIndex, getPuzzleByIdOrIndex } from './data/puzzles';
+import { PUZZLES, getPuzzleByIdOrIndex } from './data/puzzles';
 import { PuzzleGrade, UserPuzzleSubmission } from './types/puzzle';
 import { SceneBackdrop } from './components/SceneBackdrop';
 import { Header } from './components/Header';
@@ -9,23 +9,25 @@ import { BottomRightTag } from './components/BottomRightTag';
 import { ScanlineOverlay } from './components/ScanlineOverlay';
 import { soundFX } from './utils/audio';
 
-export const App: React.FC = () => {
-  // Determine active puzzle index from URL query (?puzzle=X or ?day=X) or fallback to UTC day
-  const dailyIdx = useMemo(() => getDailyPuzzleIndex(), []);
+import { seasonForDay, useUtcDay } from './utils/calendar';
+import { DailyQuestion } from './components/DailyQuestion';
 
-  const [activeIdx, setActiveIdx] = useState<number>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const queryPuzzle = params.get('puzzle') ?? params.get('day');
-      if (queryPuzzle !== null) {
-        const parsed = parseInt(queryPuzzle, 10);
-        if (!isNaN(parsed) && parsed >= 0 && parsed < PUZZLES.length) {
-          return parsed;
-        }
-      }
-    }
-    return dailyIdx;
-  });
+export const App: React.FC = () => {
+  const day = useUtcDay();
+  const season = seasonForDay(day);
+  const readArchive = () => {
+    const params = new URLSearchParams(window.location.search);
+    const value = params.get('puzzle') ?? params.get('day');
+    const index = value !== null && /^\d+$/.test(value) ? Number(value) : -1;
+    return index >= 0 && index < PUZZLES.length ? index : null;
+  };
+  const [archiveIndex, setActiveIdx] = useState<number | null>(readArchive);
+  const activeIdx = archiveIndex ?? 0;
+  useEffect(() => {
+    const sync = () => setActiveIdx(readArchive());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
 
   const activePuzzle = useMemo(() => getPuzzleByIdOrIndex(activeIdx), [activeIdx]);
 
@@ -178,9 +180,9 @@ export const App: React.FC = () => {
   }, [submissions, activePuzzle]);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between font-mono bg-navy-950 text-slate-100">
+    <div data-season={season} className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between font-mono bg-navy-950 text-slate-100">
       {/* Visual Procedural Pixel Art Backdrop */}
-      <SceneBackdrop />
+      <SceneBackdrop season={season} />
 
       {/* CRT Scanline Overlay */}
       <ScanlineOverlay enabled={scanlinesEnabled} />
@@ -192,12 +194,13 @@ export const App: React.FC = () => {
         onToggleSound={handleToggleSound}
         scanlinesEnabled={scanlinesEnabled}
         onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
-        currentDayPuzzleNumber={activePuzzle.puzzleNumber}
-        totalPuzzles={PUZZLES.length}
+        season={season}
       />
 
       {/* Main Center Stage: Central Puzzle Card Floating Over Laboratory Bench */}
       <main className="w-full flex-1 flex flex-col items-center justify-center px-4 py-2 relative z-10">
+        {archiveIndex === null ? <DailyQuestion key={day} day={day} /> : <>
+        <a href={window.location.pathname} className="mb-3 text-xs text-retro-lime underline">Back to today’s question</a>
         {/* Daily Indicator & Navigation Tabs */}
         <div className="w-full max-w-2xl flex items-center justify-between mb-2 text-xs font-mono text-slate-400 select-none">
           <button
@@ -213,11 +216,6 @@ export const App: React.FC = () => {
             <span className="text-retro-lime font-bold">
               MCAT Biology #{activePuzzle.puzzleNumber}
             </span>
-            {activeIdx === dailyIdx && (
-              <span className="text-[10px] bg-retro-lime/20 text-retro-paleLime px-1.5 py-0.5 rounded border border-retro-lime/30 font-semibold">
-                TODAY'S DAILY
-              </span>
-            )}
           </div>
 
           <button
@@ -242,15 +240,16 @@ export const App: React.FC = () => {
           onToggleWhy={handleToggleWhy}
           grade={currentGrade}
         />
+        </>}
       </main>
 
       {/* Bottom Subtle Bar & Tag */}
-      <footer className="w-full p-4 flex items-center justify-between select-none relative z-10 pointer-events-none">
+      {archiveIndex !== null ? <footer className="w-full p-4 flex items-center justify-between select-none relative z-10 pointer-events-none">
         <div className="text-[11px] font-mono text-slate-500 hidden sm:block">
           Use mouse or arrow keys to predict · Enter to submit
         </div>
         <BottomRightTag topic={activePuzzle.topic} />
-      </footer>
+      </footer> : <div className="h-8" />}
 
       {/* Archive Drawer */}
       <ArchiveDrawer
